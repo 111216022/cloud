@@ -8,7 +8,7 @@ permissions:
 
 jobs: # 定義工作流程中要執行的工作。
   run-python: # 此工作的識別名稱，可自行命名。
-    runs-on: ubuntu-latest # 使用 GitHub 提供的 Ubuntu 執行環境。
+    runs-on: windows-latest # 使用 GitHub 提供的 Ubuntu 執行環境。
     timeout-minutes: 5 # 限制整個工作的執行時間。
 
     steps: # 依照下列順序執行各步驟；「-」代表清單中的一個項目。
@@ -19,9 +19,6 @@ jobs: # 定義工作流程中要執行的工作。
         uses: actions/setup-python@v6 # 準備指定版本的 Python。
         with:
           python-version: '3.12'
-
-      - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt
 
       - name: Build C++ validator
         run: |
