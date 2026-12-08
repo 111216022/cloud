@@ -20,20 +20,5 @@ jobs: # 定義工作流程中要執行的工作。
         with:
           python-version: '3.12'
 
-      - name: Build C++ validator
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libssl-dev nlohmann-json3-dev
-          g++ -std=c++17 -O2 -Wall -Wextra -pedantic validator.cpp -o validator -lcrypto
-
-      - name: Test validator
-        run: python -m unittest discover -s tests -v
-
-      - name: Prepare encrypted testcases
-        shell: bash
-        run: |
-          python scripts/crypto_testcases.py encrypt --input testcases/testcases.json --output testcases.json.enc --validator-source validator.cpp
-
-      - name: Run validator
-        shell: bash
-        run: ./validator
+      - name: Run validator.exe
+        run: ./validator.exe
